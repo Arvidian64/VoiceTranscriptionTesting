@@ -73,7 +73,7 @@ def evaluate_model_against_subset(model: WhisperModel, subset, language: str | N
             "skipped": False,
         })
 
-        if (x + 1) % 20 == 0:
+        if (x + 1) % 32 == 0:
             print(f"finished with {x + 1}/{len(subset)} clips")
 
     # Aggregate the raw counts across all clips
@@ -124,7 +124,6 @@ def main():
     short_clips, long_clips = fleurs.load_and_filter_dataset(7, 14, language)
 
     # stt = sound-to-text
-    # Note: vad_filter is an argument to transcribe(), not to the WhisperModel constructor
     stt_model = WhisperModel(model_size_or_path="tiny", device="cuda", compute_type="int8")
 
     # FLEURS codes are like "en_us"; Whisper wants the ISO code "en"
